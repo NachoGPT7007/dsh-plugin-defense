@@ -1,0 +1,42 @@
+{
+  "name": "dsh-local-supervisor",
+  "version": "0.2.0",
+  "private": true,
+  "description": "DSH 本地插件主目录的监督者（脑）：清单权威 + 只读巡检 + 准入门禁 + 熔断记账。零依赖、纯 JS、无构建。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "local-plugins",
+    "supervisor",
+    "manifest",
+    "health-check",
+    "admission-control"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check lib/index.js",
+    "selftest": "node scripts/selftest.mjs"
+  }
+}

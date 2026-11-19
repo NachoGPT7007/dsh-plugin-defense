@@ -1,0 +1,94 @@
+# ═══════════════════════════════════════════════════════════════════════
+# 示例：某台机器的真实安全模式 overlay（由 gen-safe-mode.mjs 生成）
+#
+# 这不是给所有人用的清单 —— 插件 id 每台机器都不同。
+# 请用 gen-safe-mode.mjs 按你自己的装配生成：
+#   node gen-safe-mode.mjs --profile web --preset official --out safe-mode.yml
+#   node gen-safe-mode.mjs --profile web --preset repair   --out safe-mode.yml
+# 本文件只用来对照格式与预设语义。
+# ═══════════════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════════════════════════
+# 安全模式 overlay（DSH 官方 --patch 机制，profile patch 之后叠加）
+#
+# 启动：dsh --profile web --patch "E:\dsh-local\safe-mode.yml"
+#   或：E:\dsh-local\scripts\safe.cmd
+# 退出：Ctrl+C；下次正常 `dsh web` 即回到完整模式（本文件不参与装配）
+#
+# 保留（最低限度可用集）：
+#   本体      dsh-base · dsh-web-app（bundle 层，本文件不涉及）
+#   UI 核心   web-ui-compat · web-ui-settings · web-ui-i18n
+#   修复入口  dsh-market · web-ui-market · web-ui-plugin-manager
+#   监督层    dsh-super-injector · dsh-local-supervisor
+#   本地层    dsh-optimized-package · dsh-openbiliclaw-automanager · dsh-chatbot
+#
+# 设计说明：这里只用 `disabled: true` 硬禁用，不用 !!js 表达式 ——
+# 安全模式的开关由「是否加 --patch」决定，配置本身保持纯静态、可审计、零求值风险。
+# ═══════════════════════════════════════════════════════════════════════
+
+# ── 第三方功能插件 ─────────────────────────────────────────────────────
+- id: dsh-whale-widget
+  disabled: true
+- id: dsh-context
+  disabled: true
+- id: archify-skill-filesystem
+  disabled: true
+- id: ui-task-board
+  disabled: true
+- id: ui-git-graph
+  disabled: true
+- id: ui-skill-explorer
+  disabled: true
+- id: pet
+  disabled: true
+- id: memory-eternal
+  disabled: true
+- id: browser
+  disabled: true
+- id: browser-electron
+  disabled: true
+- id: tool-browser
+  disabled: true
+- id: openbiliclaw
+  disabled: true
+
+# ── dsh-web-all 的增强面板（核心 UI 与市场不在此列）─────────────────────
+- id: web-ui-task-board
+  disabled: true
+- id: web-ui-git-graph
+  disabled: true
+- id: web-ui-remote-web-ui
+  disabled: true
+- id: web-ui-pet
+  disabled: true
+- id: web-ui-usage
+  disabled: true
+- id: web-ui-session-archive
+  disabled: true
+- id: web-ui-model-capabilities
+  disabled: true
+- id: web-ui-preset-center
+  disabled: true
+- id: web-ui-skin-center
+  disabled: true
+- id: web-ui-community-plugins
+  disabled: true
+- id: web-ui-better-sidebar
+  disabled: true
+
+# ── 原先显式启用的 web-ui-*（正常模式由 profile patch 置 false）─────────
+# 2026-09-24：web-ui-describe-image / web-ui-doctor 两条已删——web-all 0.4.1 的
+# 装配清单已撤掉这两个子入口，正常模式下它们本就是空转行，安全模式无需再冻结。
+- id: web-ui-ssh
+  disabled: true
+- id: web-ui-liangshen
+  disabled: true
+- id: web-ui-skill-explorer
+  disabled: true
+
+# ── 官方实验性 Agent Teams（安全模式语义 = 最小可用集，实验能力不保留）──
+# 2026-09-20：第三方 Agent Teams 插件已卸载（deps / bundles / loader 全部清除），
+# 本文件中对应的失效条目已一并删除；官方实验版这两个 entry 继续冻结。
+- id: agent-team
+  disabled: true
+- id: tool-agent-team
+  disabled: true

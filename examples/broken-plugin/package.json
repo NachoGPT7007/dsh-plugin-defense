@@ -1,0 +1,9 @@
+{
+  "name": "broken-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "回归测试样本：声明不存在的服务依赖，用于验证探针能发现静默失效",
+  "type": "module",
+  "main": "./lib/index.js",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

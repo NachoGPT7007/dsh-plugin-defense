@@ -1,0 +1,12 @@
+node_modules/
+*.bak
+*.bak-*
+*.log
+*.tmp
+.state/
+dist/
+
+# 本机装配产物与个人清单，绝不入库
+local-plugins.json
+safe-mode.web.yml
+*.local.yml

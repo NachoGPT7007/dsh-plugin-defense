@@ -1,0 +1,17 @@
+node_modules/
+*.tgz
+*.tar.gz
+*.log
+logs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# .bak 残骸：git 接管后不再入库（文件仍保留在原位）
+*.bak
+*.bak-*
+*.broken
+*.pre-*
+# 构建并存产物（验证用，不入库）
+build/lib/

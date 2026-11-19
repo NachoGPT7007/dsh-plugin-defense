@@ -1,0 +1,11 @@
+# dsh-selfcheck bundle patch —— 让本包成为自包含的 DSH bundle 插件。
+#
+# profile 只要把包名列进 dsh.profile.bundles（或作为依赖被装配），这一条就会
+# 自动把它插进 loader 的 layer stack，无需再手写 profile 的 cordis.patch.yml。
+#
+# 注意：不要同时在 profile 的 cordis.patch.yml 里再写一条同 id 的 insert，
+# 那会造成重复 loader entry id，导致 DSH 启动失败。
+- insert:
+    - id: dsh-selfcheck
+      name: dsh-selfcheck
+      config: {}

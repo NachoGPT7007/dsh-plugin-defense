@@ -1,0 +1,47 @@
+{
+  "name": "dsh-selfcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH 自检（只读）：按类装载检查项，检出 profile 孤儿写锁、pnpm 残留等隐患；只在启动与冲突时触发，只报告不改动。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "self-check",
+    "doctor",
+    "read-only"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js",
+    "selftest": "node scripts/selftest.mjs"
+  }
+}

@@ -1,0 +1,69 @@
+BSD 3-Clause License
+
+Copyright (c) 2026 yjh051108
+上游项目：dsh-super-injector — https://github.com/yjh051108/dsh-super-injector
+源流项目：dsh-routing-suite — https://github.com/yjh051108/dsh-routing-suite
+（源流以 MIT 许可发布，Copyright (c) 2026 yjh051108）
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+---
+
+## 本副本说明
+
+本包是 @dsh-external/dsh-super-injector 的本地适配副本。
+
+来源与分离（本机事实，有清单记录佐证）：
+- 2026-09-22 自本地 dsh-routing-suite/injector 分离为本机实体目录；
+  本机清单 local-plugins.json 的 origin 字段原样记录了这一动作。
+- 本机那份 dsh-routing-suite 的 origin 为
+  https://github.com/yjh051108/dsh-routing-suite
+  （MIT，Copyright (c) 2026 yjh051108）。
+- 上游另有单仓库化项目
+  https://github.com/yjh051108/dsh-super-injector（声明 BSD-3-Clause），
+  与本副本同源。
+- 分离决策——把整个 injector 独立成本机插件工具链，以便在其上承载监督层
+  的开发，而不是直接改写上游仓库——属本机作者的架构选择。
+
+代码比对事实（2026-10-15 逐行比对，已按规范行尾消除 CRLF/LF 干扰）：
+- 上游 tag v0.3.3：3278 行；分离点快照（2026-09-22）：3399 行；当前：3849 行。
+- 上游 tag → 分离点：偏离 155 行（分离前工作区内已存在的改动，来源未逐行核实）；
+- 分离点 → 当前：偏离 543 行，占当前行数的 14.1%；
+- 累计（上游 tag → 当前）：相同 3159 行，偏离 690 行。
+- 分离点快照在本机归档留存（含完整 `.git`），上述数字可用它复核。
+
+> 说明：以「上游 tag v0.3.3」为分母与以「分离点快照」为分母，得出的口径不同
+> （690 行 vs 543 行）。本副本的实际起点是分离点快照，故 14.1% 反映的是分离之后的
+> 自主改动。分离点相对上游 tag 已有的 155 行偏离，来源未逐行核实（清单记录称其中
+> 含工作区内的未提交改动），此处不单独主张归属。
+
+本地改造（相对上述上游基线）：
+- 新增 looksLikeCheckout()：checkout 目录探测（要求含 packages/），上游无此函数；
+- scripts/build.sh：新增 export default 与 export const name 两条构建期硬拦；
+- WSL / Desktop 双端隔离适配。
+
+依 BSD-3-Clause 第 1 条，上游版权声明与许可文本予以保留。
+上述改造部分：Copyright (c) 2026 NachoGPT7007。

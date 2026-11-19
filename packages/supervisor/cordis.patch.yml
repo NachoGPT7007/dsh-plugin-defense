@@ -1,0 +1,6 @@
+# dsh bundle patch: supervisor 以 link+bundle 通道装配（2026-09-18 去单点：
+# 不再仅靠 injector registry 运行时注入，脑的装载不再依赖手）。
+- insert:
+    - id: dsh-local-supervisor
+      name: 'dsh-local-supervisor'
+      config: {}

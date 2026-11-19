@@ -1,0 +1,11 @@
+node_modules/
+# lib/  <- 已停用：本包经 link: 被 DSH 直接加载 lib/，运行态必须入库（原源码库惯例不适用）
+# lib/
+*.tsbuildinfo
+*.tgz
+
+# .bak 残骸：git 接管后不再入库（文件仍保留在原位）
+*.bak
+*.bak-*
+*.broken
+*.pre-*

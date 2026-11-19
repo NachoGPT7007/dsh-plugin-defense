@@ -1,0 +1,14 @@
+# dsh bundle patch —— 让本包成为自包含的 DSH bundle 插件。
+#
+# profile 只要把包名列进 dsh.profile.bundles（或作为依赖被装配），这一条就会
+# 自动把它插进 loader 的 layer stack，无需再手写 profile 的 cordis.patch.yml。
+#
+# 注意：不要同时在 profile 的 cordis.patch.yml 里再写一条同 id 的 insert，
+# 那会造成重复 loader entry id，导致 DSH 启动失败。
+#
+# 协议层刻意保持最小：不注册工具、不注册命令、不注册 Skill，只在宿主 ctx 上
+# ① 重建 settingsScope 服务；② 给 settings 服务补回被移除的方法面。
+- insert:
+    - id: dsh-protocol-layer
+      name: dsh-protocol-layer
+      config: {}
