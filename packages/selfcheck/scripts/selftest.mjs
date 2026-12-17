@@ -1,5 +1,5 @@
 /**
- * dsh-selfcheck 自测 —— 只碰包内的临时目录，绝不接触真实 profile。
+ * dsh-selfcheck 自测 —— 只碰独立的临时目录，绝不接触真实 profile。
  *
  * 覆盖：
  *   ① 孤儿锁（PID 已死）        → error / lock-orphan
@@ -11,9 +11,9 @@
  *   ⑦ 检查项异常隔离（本体不崩）
  */
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 import { apply, pidAlive } from '../lib/index.js'
 import * as profileLock from '../lib/checks/profile-lock.mjs'
 import * as pnpmResidue from '../lib/checks/pnpm-residue.mjs'
@@ -21,8 +21,11 @@ import * as vaultDrift from '../lib/checks/vault-drift.mjs'
 import { ALERT_ROUTE, adviceFor, alertPayload, openerText } from '../lib/report.js'
 import { recycleFile } from '../lib/recycle.js'
 
-const here = dirname(fileURLToPath(import.meta.url))
-const root = join(here, '..', '.tmp-selftest')
+// 生命周期会运行全部检查，空的活库和备份才是可重复的干净基线。
+const root = mkdtempSync(join(tmpdir(), 'dsh-selfcheck-'))
+process.env.HOME = process.env.USERPROFILE = root
+process.env.DSH_HOME = join(root, '.dsh-web-lab')
+process.env.DSH_VAULT_BACKUP = join(root, 'backup')
 const profiles = join(root, 'profiles')
 
 let passed = 0
@@ -51,6 +54,8 @@ function context() {
 function reset() {
   rmSync(root, { recursive: true, force: true })
   mkdirSync(profiles, { recursive: true })
+  mkdirSync(join(process.env.DSH_HOME, 'memory-vault'), { recursive: true })
+  mkdirSync(process.env.DSH_VAULT_BACKUP, { recursive: true })
 }
 
 function writeLock(profile, content) {
